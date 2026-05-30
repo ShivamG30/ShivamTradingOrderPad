@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Shivam Trading Co Order Pad</title>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <header class="app-header no-print">
+      <div>
+        <h1>Order Pad</h1>
+        <p>Enter the order first. Preview and download after it is ready.</p>
+      </div>
+      <a href="../index.html">All tools</a>
+    </header>
+
+    <main class="order-app">
+      <section id="entryView" class="entry-view no-print" aria-label="Order entry">
+        <section class="entry-card">
+          <div class="section-heading">
+            <h2>Order Details</h2>
+            <span id="savedStatus">Auto saved</span>
+          </div>
+
+          <div class="details-grid">
+            <label>Firm name <input id="firmName" type="text" value="Baba Fashion Garments"></label>
+            <label>Customer name <input id="customerName" type="text" placeholder="Customer / party name"></label>
+            <label>Invoice no. <input id="invoiceNumber" type="text" placeholder="INV-001"></label>
+            <label>Date <input id="orderDate" type="date"></label>
+            <label>GST % <input id="gstRate" type="number" min="0" step="0.01" value="5"></label>
+            <label class="wide">Notes <input id="orderNotes" type="text" placeholder="Delivery, transport, payment note"></label>
+          </div>
+        </section>
+
+        <section class="entry-card">
+          <div class="section-heading">
+            <h2>Add Item</h2>
+            <span id="lineAmountHint">Amount: Rs 0</span>
+          </div>
+
+          <form id="lineForm" class="line-form">
+            <label>Qty <input id="qtyInput" type="number" min="0" step="1" value="1"></label>
+            <fieldset class="size-fieldset">
+              <legend>Sizes</legend>
+              <div id="sizeInput" class="size-picker"></div>
+              <div class="custom-size-row">
+                <input id="customSizeInput" type="text" placeholder="Other size">
+                <button id="addSizeButton" type="button">Add Size</button>
+              </div>
+            </fieldset>
+            <label>D/No <input id="dNoInput" type="text" placeholder="S/5547(E)"></label>
+            <label class="item-name-input">Item name <input id="itemNameInput" type="text" placeholder="Spyder Chqs"></label>
+            <label>
+              Colour
+              <select id="colourModeInput">
+                <option value="All">All</option>
+                <option value="Custom">Custom</option>
+              </select>
+            </label>
+            <label>Custom colours <input id="customColourInput" type="text" placeholder="K, E, B, I"></label>
+            <label>Rate <input id="rateInput" type="number" min="0" step="0.01" placeholder="345"></label>
+            <input id="amountPreviewInput" type="hidden" readonly>
+            <button class="primary-button" type="submit">Add Item</button>
+          </form>
+        </section>
+
+        <section class="entry-card">
+          <div class="section-heading">
+            <h2>Items Entered</h2>
+            <div class="editor-actions">
+              <button id="addBlankButton" type="button">Add Blank Row</button>
+              <button id="clearButton" type="button">Clear All</button>
+              <button id="resetButton" class="danger-button" type="button">Reset All</button>
+            </div>
+          </div>
+
+          <div id="emptyState" class="empty-state">
+            Start entering items above. They will appear here for quick checking and editing.
+          </div>
+          <div id="linesEditor" class="lines-editor"></div>
+        </section>
+
+        <aside class="summary-panel">
+          <div>
+            <span>Total pcs</span>
+            <strong id="piecesTotal">0</strong>
+          </div>
+          <div>
+            <span>Subtotal</span>
+            <strong id="subtotalTotal">Rs 0</strong>
+          </div>
+          <div>
+            <span>GST</span>
+            <strong id="gstTotal">Rs 0</strong>
+          </div>
+          <div class="summary-grand">
+            <span>Grand total</span>
+            <strong id="grandTotal">Rs 0</strong>
+          </div>
+          <button id="showPreviewButton" class="primary-button" type="button">Preview Order</button>
+        </aside>
+      </section>
+
+      <section id="previewView" class="preview-view is-hidden" aria-label="Order preview">
+        <div class="preview-toolbar no-print">
+          <button id="backToEntryButton" type="button">Back to Entry</button>
+          <div class="toolbar-actions">
+            <button id="downloadCsvButton" type="button">Download CSV</button>
+            <button id="downloadJsonButton" type="button">Save Backup</button>
+            <button id="printButton" class="primary-button" type="button">Download PDF</button>
+          </div>
+        </div>
+
+        <section id="orderPreview" class="order-page" aria-live="polite"></section>
+      </section>
+    </main>
+
+    <template id="lineEditorTemplate">
+      <article class="line-editor">
+        <div class="line-editor-title">
+          <strong class="line-number"></strong>
+          <button class="remove-button" type="button">Remove</button>
+        </div>
+        <div class="editor-grid">
+          <label>Qty <input class="qty-field" type="number" min="0" step="1"></label>
+          <fieldset class="size-fieldset wide">
+            <legend>Sizes</legend>
+            <div class="size-picker size-picker-field"></div>
+          </fieldset>
+          <label>D/No <input class="dno-field" type="text"></label>
+          <label class="wide">Item name <input class="item-name-field" type="text"></label>
+          <label>
+            Colour
+            <select class="colour-mode-field">
+              <option value="All">All</option>
+              <option value="Custom">Custom</option>
+            </select>
+          </label>
+          <label>Custom <input class="custom-colour-field" type="text"></label>
+          <label>Rate <input class="rate-field" type="number" min="0" step="0.01"></label>
+          <label>Amount <input class="amount-field" type="text" readonly></label>
+        </div>
+      </article>
+    </template>
+
+    <script src="app.js"></script>
+  </body>
+</html>
